@@ -32,18 +32,16 @@ const defaultMetaItems: HeroMetaItem[] = [
     hasBullet: true,
   },
   {
-    label: "Specialized at",
-    value: "UI/UX, Website, Branding",
-  },
-  {
     label: "Working globally",
-    value: "Poland based",
+    value: "Sri Lanka based",
   },
 ];
 
 export default function HeroSection({
   name = "Tenura Wijesooriya",
   brandName,
+  greeting,
+  bio,
   headline = (
     <>
       Product Engineer building impactful digital products and creating
@@ -66,15 +64,62 @@ export default function HeroSection({
       {showNavbar && <Navbar name={name} />}
 
       <div className="max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-14 pb-10 sm:pb-12">
-        {/* ===================== Main Hero Section Grid ===================== */}
+        {/* ===================== Mobile Hero (left-aligned with navbar) ===================== */}
+        <div className="sm:hidden flex flex-col items-start text-left pt-2">
+          {greeting && (
+            <p className="mb-4 text-xl font-semibold tracking-tight text-black">
+              {greeting}
+            </p>
+          )}
+
+          <h1 className="w-full text-[clamp(2rem,10.3vw,3.4rem)] font-semibold text-black tracking-[-0.025em] leading-[1] whitespace-nowrap">
+            {name}
+          </h1>
+
+          <div className="relative mt-5 -mx-4 w-[calc(100%+2rem)] aspect-[5/6] rounded-none overflow-hidden bg-gradient-to-b from-[#f3f4f6] via-[#eaedf0] to-[#e0e4e8]">
+            <Image
+              src={imageSrc}
+              alt={name}
+              fill
+              priority
+              className="object-cover object-top"
+              sizes="100vw"
+            />
+          </div>
+
+          <p className="mt-6 text-[20px] leading-[1.3] tracking-[-0.03em] text-black">
+            {bio ?? headline}
+          </p>
+
+          {/* Availability / Meta Info */}
+          <div className="mt-6 w-full grid grid-cols-2 gap-x-3">
+            {metaItems.map((item, idx) => (
+              <div key={idx} className="flex flex-col gap-0.5 min-w-0">
+                <span className="text-[10px] text-zinc-500 font-normal tracking-tight">
+                  {item.label}
+                </span>
+                <div className="text-[11px] leading-snug font-medium text-black tracking-tight flex items-start gap-1.5">
+                  {item.hasBullet && (
+                    <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-black inline-block flex-shrink-0" />
+                  )}
+                  <span>{item.value}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="w-full h-px bg-zinc-200 mt-6" />
+        </div>
+
+        {/* ===================== Main Hero Section Grid (tablet & up) ===================== */}
         <div
-          className={`pt-2 sm:pt-5 lg:pt-6 flex flex-col ${
+          className={`hidden sm:flex pt-5 lg:pt-6 flex-col ${
             isImageLeft ? "lg:flex-row" : "lg:flex-row-reverse"
-          } items-start justify-between gap-6 sm:gap-8 lg:gap-14 xl:gap-18 2xl:gap-24`}
+          } items-start justify-between gap-8 lg:gap-14 xl:gap-18 2xl:gap-24`}
         >
           {/* Portrait Image Container (Left Side - Sharp Corners & Responsive Width) */}
-          <div className="flex-shrink-0 w-full max-w-[380px] mx-auto sm:mx-0 sm:w-[320px] md:w-[350px] lg:max-w-none lg:w-[380px] xl:w-[410px] 2xl:w-[440px]">
-            <div className="relative aspect-[4/4.3] sm:aspect-[5/6] w-full rounded-none overflow-hidden bg-gradient-to-b from-[#f3f4f6] via-[#eaedf0] to-[#e0e4e8] border border-zinc-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group">
+          <div className="flex-shrink-0 w-full max-w-[380px] sm:w-[320px] md:w-[350px] lg:max-w-none lg:w-[380px] xl:w-[410px] 2xl:w-[440px]">
+            <div className="relative aspect-[5/6] w-full rounded-none overflow-hidden bg-gradient-to-b from-[#f3f4f6] via-[#eaedf0] to-[#e0e4e8] border border-zinc-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] group">
               <Image
                 src={imageSrc}
                 alt={name}

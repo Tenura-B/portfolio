@@ -83,13 +83,13 @@ export default function Navbar({
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-9 lg:gap-11">
+          <nav className="hidden md:flex items-center gap-3 lg:gap-5">
             {navLinks.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`text-[15px] transition-colors relative ${item.active
-                    ? "font-semibold text-black after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-black"
+                className={`text-[15px] px-4 py-1.5 rounded-full transition-colors ${item.active
+                    ? "font-semibold text-black bg-zinc-100"
                     : item.bold
                       ? "font-bold text-black hover:opacity-80"
                       : "font-medium text-zinc-700 hover:text-black"
@@ -106,11 +106,7 @@ export default function Navbar({
           </div>
 
           {/* Mobile Menu Action & Hamburger */}
-          <div className="md:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {renderCta(
-              "group hidden min-[380px]:inline-flex items-center gap-1.5 bg-[#09164f] hover:bg-[#0d1f6e] text-white text-[11px] sm:text-xs font-semibold px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-colors whitespace-nowrap",
-              "w-3.5 h-3.5"
-            )}
+          <div className="md:hidden flex items-center shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -141,7 +137,7 @@ export default function Navbar({
                 {item.label}
               </Link>
             ))}
-            <div className="pt-2 min-[380px]:hidden">
+            <div className="pt-2">
               {renderCta(
                 "group inline-flex w-full items-center justify-center gap-2 bg-[#09164f] hover:bg-[#0d1f6e] text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-colors",
                 "w-4 h-4",
