@@ -223,7 +223,7 @@ export default function CustomCursor() {
         style={{
           width: isExploring ? "124px" : "10px",
           height: isExploring ? "124px" : "10px",
-          backgroundColor: isExploring ? "#ffffff" : "#000000",
+          backgroundColor: isExploring ? "#ffffff" : "#f97316",
           borderRadius: "9999px",
           position: "relative",
           overflow: "hidden",

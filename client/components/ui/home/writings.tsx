@@ -13,6 +13,8 @@ export interface ExperienceRow {
   id: string;
   company: string;
   role: string;
+  /** e.g. "Sydney, Australia (Hybrid from SL)" */
+  location?: string;
   /** e.g. "2025 — Present" — leave empty to hide */
   period?: string;
   /** Path in /public, e.g. "/images/sphiria-logo.png" — falls back to a monogram */
@@ -34,6 +36,7 @@ const defaultExperience: ExperienceRow[] = [
     id: "sphiria-associate",
     company: "Sphiria Digital Studios",
     role: "Associate Full Stack Developer",
+    location: "Sri Lanka (Remote)",
     period: "Present",
     logoSrc: "/images/sphiria logo.jpg",
     logoFit: "cover",
@@ -53,6 +56,7 @@ const defaultExperience: ExperienceRow[] = [
     id: "open-studio-frontend",
     company: "Open Studio TV Inc.",
     role: "Frontend Developer",
+    location: "United States (Remote from SL)",
     period: "Present",
     logoSrc: "/images/oslogo.png",
     logoFit: "contain",
@@ -182,7 +186,7 @@ export default function WorkExperience({
   return (
     <section
       id="experience"
-      className="w-full bg-white text-black font-['Inter',Arial,sans-serif] antialiased pt-12 sm:pt-16 pb-10 sm:pb-24"
+      className="w-full bg-white text-black font-['Inter',Arial,sans-serif] antialiased pt-12 sm:pt-16 pb-8 sm:pb-12"
     >
       <div className="max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-14">
         {/* Section Heading */}
@@ -205,12 +209,21 @@ export default function WorkExperience({
 
             const header = (
               <>
-                <h3 className="col-span-9 lg:col-span-4 text-[20px] sm:text-[24px] lg:text-[28px] font-semibold uppercase text-black tracking-[-0.03em] leading-tight">
-                  {row.company}
-                </h3>
-                <p className="col-span-12 order-last lg:order-none lg:col-span-4 text-[14px] sm:text-[15px] text-zinc-700 lg:text-center">
-                  {row.role}
-                </p>
+                <div className="col-span-9 lg:col-span-4 min-w-0">
+                  <h3 className="text-[20px] sm:text-[24px] lg:text-[28px] font-semibold uppercase text-black tracking-[-0.03em] leading-tight">
+                    {row.company}
+                  </h3>
+                  <p className="mt-1 text-[14px] sm:text-[15px] text-zinc-700">
+                    {row.role}
+                  </p>
+                </div>
+                {row.location ? (
+                  <p className="col-span-12 order-last lg:order-none lg:col-span-4 text-[13px] sm:text-[15px] text-zinc-500 lg:text-center">
+                    {row.location}
+                  </p>
+                ) : (
+                  <span className="hidden lg:block lg:col-span-4" />
+                )}
                 <div className="col-span-3 lg:col-span-4 flex items-center justify-end gap-3 sm:gap-4">
                   {row.period && (
                     <span className="text-[13px] sm:text-[15px] text-zinc-500 tabular-nums whitespace-nowrap">

@@ -17,9 +17,9 @@ export interface TestimonialItem {
 
 const defaultTestimonials: TestimonialItem[] = [
   {
-    id: "kurt-merriweather",
-    name: "KURT MERRIWEATHER",
-    role: "VP, Strategy & Transformation at Walk West",
+    id: "chandima bandarar",
+    name: "CHANDIMA BANDARA",
+    role: "PRODUCT DESIGNER",
     quote:
       "Anyone who is fortunate enough to work with Tenura will greatly benefit from his passion to develop experience...that meets the highest standard of excellence.",
     imageSrc: "/images/chan.png",
@@ -27,14 +27,14 @@ const defaultTestimonials: TestimonialItem[] = [
     thumbClassName: "scale-[1.22] origin-bottom translate-x-1.5",
   },
   {
-    id: "sarah-chen",
-    name: "SARAH CHEN",
-    role: "Head of Product at Oncoshot MedTech",
+    id: "kalhara",
+    name: "KALHARA RANATHUNGE",
+    role: "ASSOCIATE SOFTWARE ENGINEER",
     quote:
       "Tenura has an exceptional ability to navigate complex system architecture and turn ambiguous business challenges into intuitive, high-performance web applications.",
-    imageSrc: "/images/nu.png",
-    imageClassName: "scale-[1.12] origin-bottom translate-x-4 sm:translate-x-6",
-    thumbClassName: "scale-[1.12] origin-bottom translate-x-1.5",
+    imageSrc: "/images/kal.png",
+    imageClassName: "scale-[0.94] origin-bottom translate-x-1 sm:translate-x-2",
+    thumbClassName: "scale-[0.94] origin-bottom translate-x-0.5",
   },
 ];
 
@@ -79,7 +79,7 @@ export default function Testimonials({
   return (
     <section
       id="testimonials"
-      className="w-full bg-white text-black font-['Inter',Arial,sans-serif] antialiased pt-10 sm:pt-14 pb-16 sm:pb-24"
+      className="w-full bg-white text-black font-['Inter',Arial,sans-serif] antialiased pt-12 sm:pt-16 pb-16 sm:pb-24"
     >
       <div className="max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-14">
         {/* Editorial Section Heading */}
@@ -107,18 +107,16 @@ export default function Testimonials({
                   <div
                     key={person.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 transition-opacity duration-500 ${
-                      isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                    }`}
+                    className={`absolute inset-0 transition-opacity duration-500 ${isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                      }`}
                   >
                     {person.imageSrc ? (
                       <Image
                         src={person.imageSrc}
                         alt={person.name}
                         fill
-                        className={`object-cover object-bottom ${
-                          person.imageClassName || ""
-                        }`}
+                        className={`object-cover object-bottom ${person.imageClassName || ""
+                          }`}
                         sizes="(max-width: 1024px) 100vw, 40vw"
                       />
                     ) : (
@@ -195,11 +193,10 @@ export default function Testimonials({
                       key={person.id}
                       type="button"
                       onClick={() => setActiveIndex(index)}
-                      className={`relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? "border-black ring-2 ring-black/10 scale-105 shadow-md opacity-100"
-                          : "border-zinc-200 opacity-60 hover:opacity-100 hover:border-zinc-400"
-                      }`}
+                      className={`relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-pointer ${isActive
+                        ? "border-black ring-2 ring-black/10 scale-105 shadow-md opacity-100"
+                        : "border-zinc-200 opacity-60 hover:opacity-100 hover:border-zinc-400"
+                        }`}
                       aria-label={`View testimonial from ${person.name}`}
                     >
                       {person.imageSrc ? (
@@ -207,9 +204,8 @@ export default function Testimonials({
                           src={person.imageSrc}
                           alt={person.name}
                           fill
-                          className={`object-cover object-bottom bg-[#eef0f3] ${
-                            person.thumbClassName || ""
-                          }`}
+                          className={`object-cover object-bottom bg-[#eef0f3] ${person.thumbClassName || ""
+                            }`}
                           sizes="80px"
                         />
                       ) : (
