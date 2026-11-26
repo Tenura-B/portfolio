@@ -20,16 +20,17 @@ export interface ProjectItem {
   href?: string;
   placeholderBg?: string;
   placeholderContent?: React.ReactNode;
+  /** Text shown inside the custom cursor on hover (defaults to "Explore") */
+  cursorLabel?: string;
 }
 
 const defaultProjects: ProjectItem[] = [
   {
     id: "natures-luxe",
     title: "Natures Luxe",
-    meta: "TOURISM, BOOKING ENGINE / 2026",
     description:
-      "Luxury tourism website with an integrated booking engine for tours and stays.",
-    tags: ["Tourism", "Booking Engine", "Web Design"],
+      "Luxury Sri Lanka tourism website with an interactive island map and integrated booking engine for tours and stays.",
+    tags: ["Tourism Website", "Booking Engine", "Next.js"],
     imageSrc: "/images/wo1.png",
     imageFit: "cover",
     imagePosition: "center",
@@ -39,9 +40,8 @@ const defaultProjects: ProjectItem[] = [
   {
     id: "tankhqkoi",
     title: "Tankhqkoi",
-    meta: "E-COMMERCE, ADMIN DASHBOARD / 2026",
     description:
-      "E-commerce storefront paired with a full admin dashboard for products, orders and customers.",
+      "Koi and aquatic-care e-commerce store with a full admin dashboard for products, orders, customers and live auctions.",
     tags: ["E-commerce", "Admin Dashboard", "Full Stack"],
     imageSrc: "/images/wo2.png",
     imageFit: "cover",
@@ -52,10 +52,9 @@ const defaultProjects: ProjectItem[] = [
   {
     id: "natures-rare",
     title: "Natures Rare",
-    meta: "E-COMMERCE, WEB DESIGN / 2026",
     description:
-      "E-commerce website showcasing rare natural products with a clean shopping experience.",
-    tags: ["E-commerce", "Web Design"],
+      "E-commerce website for Ceylon botanical drinks and natural products, built for a clean, fast shopping experience.",
+    tags: ["E-commerce", "Online Store", "Web Design"],
     imageSrc: "/images/wo5.png",
     imageFit: "cover",
     imagePosition: "center",
@@ -64,16 +63,16 @@ const defaultProjects: ProjectItem[] = [
       "bg-[linear-gradient(90deg,#8A8580_0%,#9B9690_25%,#A29C97_50%,#A5A19C_75%,#A39F99_100%)]",
   },
   {
-    id: "hotel-management-saas",
-    title: "Hotel Management SaaS",
-    meta: "HOSPITALITY, SAAS / 2026",
+    id: "hotelia",
+    title: "Hotelia",
+    cursorLabel: "In review",
     description:
-      "Cloud platform for hotels to manage reservations, rooms, guests and operations.",
-    tags: ["Hospitality", "SaaS", "Dashboard"],
+      "Hotel management SaaS for running reservations, rooms, guests and daily operations from one cloud dashboard.",
+    tags: ["Hotel Management", "SaaS", "Booking System"],
     imageSrc: "/images/wo3.png",
     imageFit: "cover",
     imagePosition: "center",
-    href: "#hotel-management-saas",
+    href: "#hotelia",
     placeholderBg: "bg-[#f3f4f5]",
   },
 ];
@@ -127,11 +126,6 @@ function ProjectCard({ project, index }: ProjectCardProps) {
     };
   }, []);
 
-  const rightLabel =
-    project.meta ||
-    (project.tags && project.tags.length > 0
-      ? project.tags.join(", ")
-      : project.role);
 
   const delayMs = (index % 2) * 120;
 
@@ -142,6 +136,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         ref={containerRef}
         data-cursor="explore"
         data-project-id={project.id}
+        data-cursor-label={project.cursorLabel}
         className={`w-full aspect-[3/2] rounded-none overflow-hidden relative ring-1 ring-black/[0.04] ${project.placeholderBg || "bg-zinc-100"
           }`}
       >
@@ -167,7 +162,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             >
               <Image
                 src={project.imageSrc}
-                alt={project.title}
+                alt={project.description ? `${project.title} — ${project.description}` : project.title}
                 fill
                 className={`${project.imageFit === "contain"
                   ? project.imagePosition === "bottom"
@@ -209,7 +204,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 
       {/* Single-Row Metadata Below Frame */}
       <div
-        className="mt-3 sm:mt-3.5 flex items-baseline justify-between gap-x-4 gap-y-1 transition-all duration-700 ease-out"
+        className="mt-3 sm:mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 transition-all duration-700 ease-out"
         style={{
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? "translateY(0)" : "translateY(8px)",
@@ -219,13 +214,22 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         <h3 className="text-base sm:text-lg lg:text-[19px] font-medium text-black tracking-tight group-hover:text-zinc-600 transition-colors min-w-0">
           {project.title}
         </h3>
-        {rightLabel && (
-          <span className="text-xs sm:text-[13px] font-normal uppercase tracking-tight text-zinc-500 shrink-0 text-right">
-            {rightLabel}
-          </span>
+        {project.tags && project.tags.length > 0 && (
+          <ul
+            aria-label={`${project.title} keywords`}
+            className="flex flex-wrap items-center justify-start sm:justify-end gap-1.5"
+          >
+            {project.tags.map((tag) => (
+              <li
+                key={tag}
+                className="inline-flex items-center rounded-full bg-[#09164f] text-white text-[11px] sm:text-xs font-medium tracking-tight px-2.5 sm:px-3 py-1 whitespace-nowrap"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
-    </Link>
+      </div>    </Link>
   );
 }
 

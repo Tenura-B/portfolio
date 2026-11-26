@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -15,9 +15,9 @@ export interface ExperienceRow {
   role: string;
   /** e.g. "Sydney, Australia (Hybrid from SL)" */
   location?: string;
-  /** e.g. "2025 — Present" — leave empty to hide */
+  /** e.g. "2025 â€” Present" â€” leave empty to hide */
   period?: string;
-  /** Path in /public, e.g. "/images/sphiria-logo.png" — falls back to a monogram */
+  /** Path in /public, e.g. "/images/sphiria-logo.png" â€” falls back to a monogram */
   logoSrc?: string;
   /** "cover" = dark artwork shown edge-to-edge height on a black card; "contain" = wordmark on white */
   logoFit?: "cover" | "contain";
@@ -49,7 +49,7 @@ const defaultExperience: ExperienceRow[] = [
       { title: "E-commerce builds", subtitle: "Storefronts & checkout" },
       { title: "Production releases", subtitle: "Shipping to live clients" },
       { title: "Grew from intern to associate" },
-      { title: "Next.js · Node.js · TypeScript", subtitle: "Core stack" },
+      { title: "Next.js Â· Node.js Â· TypeScript", subtitle: "Core stack" },
     ],
   },
   {
@@ -69,28 +69,32 @@ const defaultExperience: ExperienceRow[] = [
       { title: "Design to code", subtitle: "Figma to React & Next.js" },
       { title: "Component systems", subtitle: "Reusable UI building blocks" },
       { title: "Cross-timezone collaboration" },
-      { title: "React · Next.js · TypeScript", subtitle: "Core stack" },
+      { title: "React Â· Next.js Â· TypeScript", subtitle: "Core stack" },
     ],
   },
 ];
 
 /** Grid placement + tone for each of the 9 highlight slots (desktop) */
-const SLOTS: { place: string; wide?: boolean; tone: "a" | "b" }[] = [
-  { place: "lg:col-start-1 lg:row-start-1", tone: "a" },
-  { place: "lg:col-start-2 lg:col-span-2 lg:row-start-1", wide: true, tone: "a" },
-  { place: "lg:col-start-4 lg:row-start-1", tone: "a" },
-  { place: "lg:col-start-1 lg:row-start-2", tone: "b" },
-  { place: "lg:col-start-4 lg:row-start-2", tone: "b" },
-  { place: "lg:col-start-1 lg:row-start-3", tone: "a" },
-  { place: "lg:col-start-4 lg:row-start-3", tone: "b" },
-  { place: "lg:col-start-1 lg:col-span-2 lg:row-start-4", wide: true, tone: "a" },
-  { place: "lg:col-start-3 lg:col-span-2 lg:row-start-4", wide: true, tone: "b" },
+const SLOTS: { place: string; wide?: boolean }[] = [
+  { place: "lg:col-start-1 lg:row-start-1" },
+  { place: "lg:col-start-2 lg:col-span-2 lg:row-start-1", wide: true },
+  { place: "lg:col-start-4 lg:row-start-1" },
+  { place: "lg:col-start-1 lg:row-start-2" },
+  { place: "lg:col-start-4 lg:row-start-2" },
+  { place: "lg:col-start-1 lg:row-start-3" },
+  { place: "lg:col-start-4 lg:row-start-3" },
+  { place: "lg:col-start-1 lg:col-span-2 lg:row-start-4", wide: true },
+  { place: "lg:col-start-3 lg:col-span-2 lg:row-start-4", wide: true },
 ];
 
-const TONES = {
-  a: "bg-[#eef1fb] border-[#e1e6f7]",
-  b: "bg-[#f6f7f9] border-zinc-200/70",
-};
+/** Soft light gradients, cycled across the highlight cards */
+const GRADIENTS = [
+  "bg-gradient-to-br from-[#eef6c8] via-[#e4f3ea] to-[#dce8ff]", // lime â†’ mint â†’ sky
+  "bg-gradient-to-br from-[#ffe8d9] via-[#fde9ee] to-[#efe6ff]", // peach â†’ blush â†’ lilac
+  "bg-gradient-to-br from-[#dff5ee] via-[#e6effc] to-[#ece5ff]", // mint â†’ ice â†’ lavender
+  "bg-gradient-to-br from-[#e0efff] via-[#eaeaff] to-[#f7e9ff]", // sky â†’ periwinkle â†’ orchid
+  "bg-gradient-to-br from-[#fff5d6] via-[#ffeedd] to-[#ffe4e6]", // butter â†’ apricot â†’ rose
+];
 
 function initialsOf(name: string) {
   return name
@@ -107,13 +111,13 @@ function HighlightsGrid({ row }: { row: ExperienceRow }) {
   return (
     <div className="grid grid-cols-2 grid-flow-row-dense lg:grid-flow-row lg:grid-cols-4 lg:grid-rows-[minmax(92px,auto)_minmax(112px,auto)_minmax(112px,auto)_minmax(92px,auto)] gap-2 sm:gap-2.5 max-w-[860px] mx-auto">
       {/* Center logo card */}
-      <div className="col-span-2 lg:col-start-2 lg:col-span-2 lg:row-start-2 lg:row-span-2 rounded-xl border border-zinc-200 bg-white p-3 sm:p-4 flex flex-col">
+      <div className="col-span-2 lg:col-start-2 lg:col-span-2 lg:row-start-2 lg:row-span-2 rounded-xl border border-white/70 bg-gradient-to-br from-[#eaf6d6] via-[#e6eefc] to-[#f4e8ff] p-3 sm:p-4 flex flex-col">
         <div
           className={`relative rounded-lg overflow-hidden flex items-center justify-center ${
             row.logoSrc && row.logoFit === "cover"
               ? "self-center aspect-square h-[180px] sm:h-[200px]"
               : row.logoSrc
-                ? "flex-1 min-h-[180px] bg-white ring-1 ring-zinc-100"
+                ? "flex-1 min-h-[180px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
                 : "flex-1 min-h-[180px] bg-gradient-to-br from-[#eef1fb] via-white to-[#e4e9fa]"
           }`}
         >
@@ -142,9 +146,9 @@ function HighlightsGrid({ row }: { row: ExperienceRow }) {
           <div
             key={`${h.title}-${i}`}
             className={`${slot.place} ${slot.wide ? "col-span-2" : "col-span-1"} ${
-              TONES[slot.tone]
-            } rounded-xl border p-3 sm:p-4 flex flex-col justify-end min-w-0 break-words ${
-              slot.wide ? "min-h-[72px] sm:min-h-[84px]" : "min-h-[100px] sm:min-h-[92px]"
+              GRADIENTS[i % GRADIENTS.length]
+            } rounded-xl border border-white/70 p-3.5 sm:p-4 flex flex-col justify-start lg:justify-end min-w-0 break-words ${
+              slot.wide ? "min-h-0 sm:min-h-[84px]" : "min-h-[88px] sm:min-h-[92px]"
             } lg:min-h-[92px]`}
           >
             <p
@@ -157,7 +161,7 @@ function HighlightsGrid({ row }: { row: ExperienceRow }) {
               {h.title}
             </p>
             {h.subtitle && (
-              <p className="mt-1 text-[11px] sm:text-[12px] text-zinc-500 leading-snug">
+              <p className="mt-1.5 lg:mt-1 text-[11px] sm:text-[12px] text-zinc-500 leading-snug">
                 {h.subtitle}
               </p>
             )}
@@ -186,11 +190,13 @@ export default function WorkExperience({
   return (
     <section
       id="experience"
-      className="w-full bg-white text-black font-['Inter',Arial,sans-serif] antialiased pt-12 sm:pt-16 pb-8 sm:pb-12"
+      className="mx-2 sm:mx-3 lg:mx-4 bg-[#f4f5f7] rounded-[24px] text-black font-['Inter',Arial,sans-serif] antialiased pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-12 lg:pb-14"
     >
-      <div className="max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-14">
+      {/* Inner padding = page gutter minus the section's outer margin, so the title lines up with other sections */}
+      <div className="max-w-[1818px] mx-auto px-2 sm:px-3 md:px-5 lg:px-8 xl:px-10">
+       <div>
         {/* Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 sm:gap-4 mb-10 sm:mb-12 lg:mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 lg:mb-12">
           <h2 className="text-5xl sm:text-6xl md:text-[66px] lg:text-[76px] font-medium text-zinc-900 tracking-[-0.045em] leading-[0.95]">
             {title}
           </h2>
@@ -202,7 +208,7 @@ export default function WorkExperience({
         </div>
 
         {/* Rows */}
-        <div className="w-full border-t border-zinc-200">
+        <div className="w-full border-t border-zinc-300/70">
           {experience.map((row) => {
             const expandable = !!row.highlights && row.highlights.length > 0;
             const isOpen = expandable && openId === row.id;
@@ -246,7 +252,7 @@ export default function WorkExperience({
             );
 
             return (
-              <div key={row.id} className="border-b border-zinc-200">
+              <div key={row.id} className="border-b border-zinc-300/70 last:border-b-0">
                 {expandable ? (
                   <button
                     type="button"
@@ -281,6 +287,7 @@ export default function WorkExperience({
             );
           })}
         </div>
+       </div>
       </div>
     </section>
   );

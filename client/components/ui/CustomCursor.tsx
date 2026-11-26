@@ -28,6 +28,8 @@ export default function CustomCursor() {
   const modeRef = useRef<CursorMode>("dot");
   const [mode, setMode] = useState<CursorMode>("dot");
   const [visible, setVisible] = useState(false);
+  const [label, setLabel] = useState("Explore");
+  const labelRef = useRef("Explore");
   const isFinePointer = useSyncExternalStore(subscribePointer, getPointerSnapshot, getServerSnapshot);
 
   // Active container tracking to detect moving between containers on the same grid
@@ -75,6 +77,15 @@ export default function CustomCursor() {
     const currentContainerId = containerEl?.getAttribute("data-project-id") || (containerEl ? "explore-container" : null);
     const isExplore = Boolean(containerEl);
     const nextMode: CursorMode = isExplore ? "explore" : "dot";
+
+    // Per-container label, e.g. data-cursor-label="In review"
+    if (containerEl) {
+      const nextLabel = containerEl.getAttribute("data-cursor-label") || "Explore";
+      if (labelRef.current !== nextLabel) {
+        labelRef.current = nextLabel;
+        setLabel(nextLabel);
+      }
+    }
 
     // Detect switching from one container to another (e.g. across the same grid row)
     if (currentContainerId !== activeContainerRef.current) {
@@ -247,7 +258,7 @@ export default function CustomCursor() {
             {/* Base Layer: White Background + Black Text */}
             <div className="absolute inset-0 bg-white flex items-center justify-center select-none pointer-events-none">
               <span className="text-[14.5px] font-medium text-black tracking-[-0.01em] select-none font-['Inter',Arial,sans-serif]">
-                Explore
+                {label}
               </span>
             </div>
 
@@ -263,7 +274,7 @@ export default function CustomCursor() {
               }}
             >
               <span className="text-[14.5px] font-medium text-white tracking-[-0.01em] select-none font-['Inter',Arial,sans-serif]">
-                Explore
+                {label}
               </span>
             </div>
           </>

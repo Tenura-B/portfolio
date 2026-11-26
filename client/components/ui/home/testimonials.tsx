@@ -100,7 +100,7 @@ export default function Testimonials({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 2xl:gap-16 items-start">
           {/* Main Portrait Image Container */}
           <div className="w-full lg:col-span-5 xl:col-span-4 max-w-[520px] lg:max-w-none mx-auto lg:mx-0">
-            <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#eef0f3] border border-zinc-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex items-center justify-center group">
+            <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#ffe3c8] via-[#f8ecef] to-[#e6edfd] border border-white/70 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex items-center justify-center group">
               {items.map((person, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -193,7 +193,7 @@ export default function Testimonials({
                       key={person.id}
                       type="button"
                       onClick={() => setActiveIndex(index)}
-                      className={`relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-pointer ${isActive
+                      className={`relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden bg-gradient-to-br from-[#ffe3c8] via-[#f8ecef] to-[#e6edfd] border-2 transition-all duration-200 cursor-pointer ${isActive
                         ? "border-black ring-2 ring-black/10 scale-105 shadow-md opacity-100"
                         : "border-zinc-200 opacity-60 hover:opacity-100 hover:border-zinc-400"
                         }`}
@@ -204,7 +204,7 @@ export default function Testimonials({
                           src={person.imageSrc}
                           alt={person.name}
                           fill
-                          className={`object-cover object-bottom bg-[#eef0f3] ${person.thumbClassName || ""
+                          className={`object-cover object-bottom ${person.thumbClassName || ""
                             }`}
                           sizes="80px"
                         />

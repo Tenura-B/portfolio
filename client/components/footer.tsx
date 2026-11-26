@@ -3,11 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
-export interface SocialLink {
-  label: string;
-  href: string;
-}
+import { SOCIAL_LINKS, SocialIcon, type SocialLink } from "@/components/social";
 
 export interface FooterProps {
   name?: string;
@@ -20,19 +16,14 @@ export interface FooterProps {
   socialLinks?: SocialLink[];
 }
 
-const defaultSocialLinks: SocialLink[] = [
-  { label: "Dribbble", href: "https://dribbble.com" },
-  { label: "Linkedin", href: "https://linkedin.com" },
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "GitHub", href: "https://github.com" },
-];
+const defaultSocialLinks = SOCIAL_LINKS;
 
 export default function Footer({
   name = "Tenura Wijesooriya",
   brandName = "TENURA",
   tagline = "( Get in touch )",
-  email = "tenura.developer@gmail.com",
-  phone = "+94 77 123 4567",
+  email = "tenurawork@gmail.com",
+  phone = "+94 76 280 1192",
   location = "Remote from Sri Lanka",
   avatarSrc = "/images/tenura pic.png",
   socialLinks = defaultSocialLinks,
@@ -61,7 +52,7 @@ export default function Footer({
   }, []);
 
   return (
-    <footer className="w-full bg-[#111215] text-white font-['Inter',Arial,sans-serif] antialiased selection:bg-white selection:text-black">
+    <footer id="contact" className="w-full bg-[#111215] text-white font-['Inter',Arial,sans-serif] antialiased selection:bg-white selection:text-black">
       <div className="max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-14 pt-16 sm:pt-24 lg:pt-28 pb-10 sm:pb-14">
         {/* ===================== Top Section ===================== */}
         <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-16">
@@ -121,7 +112,7 @@ export default function Footer({
             {/* Social Media Links */}
             <div className="flex flex-col lg:items-end">
               <span className="text-xs sm:text-[13px] text-zinc-400 font-normal mb-3 sm:mb-4 block">
-                Social media
+                Find me on
               </span>
               <div className="flex flex-col gap-2.5 lg:items-end">
                 {socialLinks.map((link) => (
@@ -130,10 +121,11 @@ export default function Footer({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm sm:text-[15px] font-medium text-white hover:text-zinc-300 transition-colors flex items-center gap-2 group"
+                    aria-label={`${name} on ${link.label}`}
+                    className="text-sm sm:text-[15px] font-medium text-white hover:text-zinc-300 transition-colors flex items-center gap-2.5 group"
                   >
-                    <span className="text-zinc-500 group-hover:text-white transition-colors">
-                      ↳
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1c1d22] border border-zinc-800 text-zinc-300 group-hover:bg-white group-hover:text-black group-hover:border-white transition-colors">
+                      <SocialIcon name={link.icon} className="w-3.5 h-3.5" />
                     </span>
                     <span>{link.label}</span>
                   </Link>

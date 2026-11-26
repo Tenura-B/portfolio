@@ -11,13 +11,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Tenura Wijesooriya | End-to-End Product Developer / Fullstack Engineer",
-  description: "Portfolio of Tenura Wijesooriya - End-to-End Product Developer and Fullstack Engineer",
-  icons: {
-    icon: "/images/logo.png",
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
-  },
-};
+  description: "Portfolio of Tenura Wijesooriya - End-to-End Product Developer and Fullstack Engineer",};
 
 export default function RootLayout({
   children,
